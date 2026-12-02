@@ -1,7 +1,7 @@
 """Stage 1 · Fold-Safe Data Hygiene & Preprocessing (`pipeline/preprocess.py`).
 
 Synthesized by sovLoop (Model: qwen3.5:9b)
-Active Operations: mean_impute
+Active Operations: median_impute, oof_target_encoding
 """
 
 from __future__ import annotations
@@ -11,7 +11,7 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
-ACTIVE_PREPROCESS_OPS: tuple[str, ...] = ('mean_impute',)
+ACTIVE_PREPROCESS_OPS: tuple[str, ...] = ('median_impute', 'oof_target_encoding')
 SCHEMA_CATEGORICAL_SAMPLE: list[str] = ['RESOURCE', 'MGR_ID', 'ROLE_ROLLUP_1', 'ROLE_ROLLUP_2', 'ROLE_DEPTNAME', 'ROLE_TITLE', 'ROLE_FAMILY_DESC', 'ROLE_FAMILY', 'ROLE_CODE', '__pair_RESOURCE_MGR_ID', '__pair_RESOURCE_ROLE_ROLLUP_1', '__pair_RESOURCE_ROLE_ROLLUP_2']
 SCHEMA_NUMERIC_SAMPLE: list[str] = ['__freq_RESOURCE', '__freq_MGR_ID', '__freq_ROLE_ROLLUP_1', '__freq_ROLE_ROLLUP_2', '__freq_ROLE_DEPTNAME', '__freq_ROLE_TITLE', '__freq_ROLE_FAMILY_DESC', '__freq_ROLE_FAMILY', '__freq_ROLE_CODE', '__freq___pair_RESOURCE_MGR_ID', '__freq___pair_RESOURCE_ROLE_ROLLUP_1', '__freq___pair_RESOURCE_ROLE_ROLLUP_2']
 
